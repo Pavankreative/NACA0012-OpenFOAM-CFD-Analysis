@@ -2,9 +2,9 @@
 
 01　/　**Pavan Kumar Karsinapu**　 /　 Independent computational aerodynamics research　 /　 **Class B**
 
-[![Illustrative rotation of the project's sharp trailing-edge section with a spanwise pressure treatment](assets/animations/naca0012_hero_3d.gif)](assets/animations/naca0012_hero_3d.mp4)
+[![A4 pressure coefficient and streamlines around the sharp trailing-edge section](assets/animations/naca0012_hero_3d.gif)](assets/animations/naca0012_hero_3d.mp4)
 
-*Illustrative 3D extrusion of the study profile. The calculated flow is two-dimensional.*
+*A4 at 4° incidence. The camera rotates around the 0.01 m computational slice. Moving markers trace steady, two-dimensional streamlines.*
 
 [4K film](assets/animations/naca0012_hero_3d.mp4)　·　[WebM](assets/animations/naca0012_hero_3d.webm)　·　[8K still](assets/animations/naca0012_hero_3d_8k_master.png)
 
@@ -29,7 +29,7 @@ This independent investigation uses OpenFOAM to solve flow around a symmetric se
 
 ## 04　From geometry to computed flow
 
-The opening film rotates a display extrusion of the actual section. It uses the A4 pressure coefficient for a surface tint and offsets copies of integrated planar streamlines across the display span. The simulated span is 0.01 m. The sharp-edge geometry reaches 11.897% thickness, consistent with the project's nominal 12% profile.
+The opening film shows the A4 mesh at its calculated proportions. Color represents the pressure coefficient in the fluid. The dot marks the quarter-chord. The sharp-edged profile reaches 11.897% thickness at 29.72% chord. See the [visual verification](docs/visual_verification.md) for the geometry, force checks and full-range B15 plots.
 
 ### Steady CFD fields
 

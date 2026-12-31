@@ -2,20 +2,26 @@
 
 [Return to the study](../README.md) · [Rendering source](../python/visualization/) · [Original figures](figures/)
 
-## 01　Illustrative geometry
+## 01　A4 pressure field and mesh geometry
 
 [![Extruded section seen from the forward quarter](animations/naca0012_hero_3d_8k_master.png)](animations/naca0012_hero_3d.mp4)
 
 | Asset | Dimensions | Playback |
 |---|---:|---|
-| [Inline GIF](animations/naca0012_hero_3d.gif) | 800 × 450 | 126 frames in 9 s |
-| [H.264 MP4](animations/naca0012_hero_3d.mp4) | 3840 × 2160 | 216 frames at 24 fps |
-| [VP9 WebM](animations/naca0012_hero_3d.webm) | 1920 × 1080 | 216 frames at 24 fps |
+| [Inline GIF](animations/naca0012_hero_3d.gif) | 800 × 450 | 96 frames in 8 s |
+| [H.264 MP4](animations/naca0012_hero_3d.mp4) | 3840 × 2160 | 192 frames at 24 fps |
+| [VP9 WebM](animations/naca0012_hero_3d.webm) | 1920 × 1080 | 192 frames at 24 fps |
 | [Native PNG master](animations/naca0012_hero_3d_8k_master.png) | 7680 × 4320 | Still image |
 
-The renderer samples the [project geometry](../geometry/naca0012_geometry.py) at 4,097 chordwise points per side. The sharp extension gives a maximum thickness of 0.118972 chord. A custom orthographic renderer intersects the projected section with span-aligned strips, shades the cap and skin using local slopes and rotates the viewing direction. The video is sampled at 5120 × 2880 before downsampling. The still is rendered directly at 8K.
+The renderer projects the A4 mesh with a 1 m chord and a 0.01 m span. The dark dot marks the quarter-chord. The camera moves from an oblique view to a section view and back. Frames are rendered at 5120 × 2880 before downsampling. The still is rendered directly at 8K.
 
-The 0.59-chord display span, metallic finish, light sweep and spanwise placement of planar paths are illustrative. The [A4 surface table](../results/A4/surface.csv) supplies the pressure tint, interpolated along the chord. Lighting affects the color, so this view has no numerical legend. The CFD model uses a 0.01 m extrusion with empty planes. There is no simulated 3D wing or tip flow.
+The color scale shows steady midplane pressure coefficient from −1.5 to +1.1. Paths follow the in-plane velocity field. Marker motion indicates direction only. The model has empty front and back boundaries and resolves no wingtip flow.
+
+### B15 at 15° incidence
+
+[Speed](figures/velocity_magnitude.png) · [Pressure](figures/pressure_distribution.png) · [Streamlines](figures/streamlines.png) · [Verification and limits](../docs/visual_verification.md)
+
+The scales cover all exported cells, including the suction peak near the leading edge. The pressure scale uses different intervals above and below zero. The archived report retains the original display limits.
 
 ## 02　Steady-flow animations
 
@@ -55,10 +61,12 @@ Use a disposable checkout. These commands regenerate presentation exports and re
 python -m pip install vtk==9.3.1 Pillow==13.0.0
 export MPLBACKEND=Agg OPENBLAS_NUM_THREADS=1
 python study.py states
+python python/visualization/check_visuals.py
+python python/visualization/high_incidence.py
 python python/visualization/create_cfd_animation.py
 python python/visualization/export_readme_figures.py
 python python/visualization/render_airfoil_3d.py
 bash python/visualization/encode.sh
 ```
 
-The workspace holds the extracted VTK pairs, integrated paths, compiled rasterizer and high-bitrate intermediate. Use a fresh work directory if the source fields change. The optional argument `test` on the 3D script produces five small preview frames. Font availability and codec versions may affect encoded bytes. No solver execution is needed for these exports.
+The workspace holds the extracted VTK pairs, integrated paths, compiled rasterizer and high-bitrate intermediate. Use a fresh work directory if the source fields change. The optional argument `test` on the 3D script produces three small preview frames. Font availability and codec versions may affect encoded bytes. No solver execution is needed for these exports.
