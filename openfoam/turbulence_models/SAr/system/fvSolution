@@ -1,0 +1,8 @@
+FoamFile
+{ version 2.0; format ascii; class dictionary; object fvSolution; }
+solvers {
+ p {solver GAMG; tolerance 1e-9; relTol 0.05; smoother GaussSeidel; nPostSweeps 2;}
+ "(U|nuTilda)" {solver smoothSolver; smoother symGaussSeidel; tolerance 1e-10; relTol 0.05;}
+}
+SIMPLE {nNonOrthogonalCorrectors 0; consistent yes;}
+relaxationFactors {fields {p 0.3;} equations {U 0.7; k 0.65; omega 0.65; nuTilda 0.65;}}

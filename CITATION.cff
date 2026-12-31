@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Cite this study with the commit used and acknowledge the original reference datasets separately."
+title: "NACA 0012 Airfoil — Computational Fluid Dynamics Analysis Using OpenFOAM"
+type: software
+authors:
+  - family-names: Karsinapu
+    given-names: Pavan Kumar
+repository-code: "https://github.com/Pavankreative/NACA0012-OpenFOAM-CFD-Analysis"
+keywords:
+  - OpenFOAM
+  - aerodynamics
+  - NACA 0012
+  - computational fluid dynamics

@@ -1,0 +1,10 @@
+FoamFile
+{ version 2.0; format ascii; class volVectorField; object U; }
+dimensions [0 1 -1 0 0 0 0];
+internalField uniform (30.0 0.0 0);
+boundaryField {
+ foil { type noSlip; value uniform (30.0 0.0 0); }
+ far { type inletOutlet; inletValue uniform (30.0 0.0 0); value uniform (30.0 0.0 0); }
+ exit { type zeroGradient; value uniform (30.0 0.0 0); }
+ planes {type empty;}
+}

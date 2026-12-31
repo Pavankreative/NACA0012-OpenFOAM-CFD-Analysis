@@ -1,0 +1,14 @@
+# Mesh convergence
+
+All three grids use the same continuous coordinate maps at 4°, with surface / radial / wake subdivisions (72,63,36), (96,84,48), (128,112,64). The characteristic spacing 1/√N has ratio 4/3. Wall spacing scales inversely with n before the exponential map. The realized first interval differs slightly from the derivative target. Observed order is log(|Δcoarse/Δfine|)/log(4/3) only for same-sign changes. A fourth coarser grid (56,49,28) supplies a second local order via the unequal-ratio power law. The screen requires positive orders on both triples, agreement within 0.5, neither above 2.5 for this nominally second-order momentum method, changes greater than summed tail ranges, and four passing endpoints. These exploratory screening thresholds were selected during analysis. Conditional GCI uses safety factor 1.25. There is no per-iteration Cp record. Do not extrapolate an oscillatory sequence or infer independence from a small difference. The last-window comparison and individual reasons are in gci_results.csv.
+
+  quantity    coarse    medium      fine        r   change1   change2  observedOrder  GCI_pct                                                           reason     extra  previousOrder
+        Cl  0.422983  0.424867  0.425644 1.333333  0.001884  0.000778       3.076691      NaN order varies >0.5 or exceeds 2.5 for nominal second-order scheme  0.419671       2.614521
+        Cd  0.010153  0.010198  0.010245 1.333333  0.000046  0.000046      -0.034200      NaN                     no positive common order on adjacent triples  0.010363            NaN
+        Cm  0.004350  0.003936  0.003761 1.333333 -0.000415 -0.000175       2.998943      NaN order varies >0.5 or exceeds 2.5 for nominal second-order scheme  0.005009       2.234019
+    Cp0.01 -1.381151 -1.372512 -1.375437 1.333333  0.008640 -0.002925            NaN      NaN                     no positive common order on adjacent triples -1.400689       3.567310
+     Cp0.1 -0.956138 -0.957685 -0.958097 1.333333 -0.001547 -0.000412       4.603819      NaN order varies >0.5 or exceeds 2.5 for nominal second-order scheme -0.952728       3.469760
+     Cp0.5 -0.354073 -0.355281 -0.355589 1.333333 -0.001207 -0.000308       4.748279      NaN order varies >0.5 or exceeds 2.5 for nominal second-order scheme -0.352355       1.819546
+     Cp0.9  0.028534  0.025910  0.025178 1.333333 -0.002624 -0.000732       4.439361      NaN order varies >0.5 or exceeds 2.5 for nominal second-order scheme  0.031153       0.496025
+    Cp0.98  0.162618  0.159791  0.158989 1.333333 -0.002827 -0.000803       4.376969      NaN                     no positive common order on adjacent triples  0.163856            NaN
+separation       NaN       NaN       NaN      NaN       NaN       NaN            NaN      NaN                                no common persistent aft crossing       NaN            NaN

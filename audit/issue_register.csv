@@ -1,0 +1,12 @@
+severity,priority,scope,evidence,impact,action
+Major,1,C10 V15,solve.log and original_components.csv,unstable endpoints contaminate unconstrained fits,exclude and retain warm counterparts
+Major,2,V0 V10 M15,results/coefficients.csv,local yPlus and SST wall treatment affect shear,refine near leading edge and use low-Re k
+Major,3,all,scripts/generate_domain.py,abrupt wake expansion and coarse TE influence pressure recovery,systematic maps and TE control
+Major,4,B+04 wide,results/refinement.csv,3.15 percent drag change includes distribution changes,test expanded boundary
+Major,5,all validation,reference_data/original/CLCD_Ladson_expdata.dat,trip and Mach physics unmatched,report model discrepancy separately
+Major,6,T100 T200,scripts/transient.py,starts at drifting iterate 800 and lasts 0.06 transit,start from final fields
+Moderate,7,all,system/controlDict and coefficient.dat,pitch axis input conflicts with derived frame but tabulated moment correct,align requested axis
+Moderate,8,all,extract_surface_pressure.py,owner ordering assumed and load components combined,integrate native faces independently
+Moderate,9,all,scripts/generate_final_report.py,hardcoded conclusions can go stale,generate numerical tables from source
+Moderate,10,fine M15,logs/runtime.md,overlapping histories need correct precedence,require contiguous indices and final fields
+Minor,11,reference,reference_data/source_register.md,interpolated grit series sensitive to zone choice,include second zone

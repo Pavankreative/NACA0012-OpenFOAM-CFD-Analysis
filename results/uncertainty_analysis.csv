@@ -1,0 +1,128 @@
+case,source,measure,value,meaning
+A0,iteration,Cd,1.1155366467001382e-05,last 100 peak to peak
+A0,iteration,Cl,1.0733536241150002e-05,last 100 peak to peak
+A0,iteration,Cm,1.4675072370299998e-06,last 100 peak to peak
+A10,iteration,Cd,2.3023287630000167e-05,last 100 peak to peak
+A10,iteration,Cl,0.0002090506759999,last 100 peak to peak
+A10,iteration,Cm,1.3575539120000424e-05,last 100 peak to peak
+A15,iteration,Cd,2.6457415829996e-05,last 100 peak to peak
+A15,iteration,Cl,0.0004909538149999,last 100 peak to peak
+A15,iteration,Cm,2.6681676090000574e-05,last 100 peak to peak
+A4,iteration,Cd,2.080830015000097e-05,last 100 peak to peak
+A4,iteration,Cl,0.0002184408972999,last 100 peak to peak
+A4,iteration,Cm,2.1232312956000025e-05,last 100 peak to peak
+B0,iteration,Cd,6.44720746000374e-07,last 100 peak to peak
+B0,iteration,Cl,2.244029065927e-07,last 100 peak to peak
+B0,iteration,Cm,1.7901027043349e-07,last 100 peak to peak
+B10,iteration,Cd,3.772549799999775e-07,last 100 peak to peak
+B10,iteration,Cl,2.74562660000921e-05,last 100 peak to peak
+B10,iteration,Cm,5.279814721001128e-06,last 100 peak to peak
+B15,iteration,Cd,6.212905420001358e-06,last 100 peak to peak
+B15,iteration,Cl,0.000178201745,last 100 peak to peak
+B15,iteration,Cm,1.9334317799997447e-05,last 100 peak to peak
+D0,iteration,Cd,7.81393265999672e-07,last 100 peak to peak
+D0,iteration,Cl,6.935239074550001e-07,last 100 peak to peak
+D0,iteration,Cm,2.09764734525e-07,last 100 peak to peak
+D10,iteration,Cd,2.039324609999157e-06,last 100 peak to peak
+D10,iteration,Cl,0.00015898744,last 100 peak to peak
+D10,iteration,Cm,2.3903345850000143e-05,last 100 peak to peak
+D15,iteration,Cd,3.676757419999316e-06,last 100 peak to peak
+D15,iteration,Cl,0.0008229691409999,last 100 peak to peak
+D15,iteration,Cm,0.00010169358619,last 100 peak to peak
+K10,iteration,Cd,3.50506109999052e-07,last 100 peak to peak
+K10,iteration,Cl,0.00016565045,last 100 peak to peak
+K10,iteration,Cm,2.7717907679001424e-05,last 100 peak to peak
+SA,iteration,Cd,0.00122604636821,last 100 peak to peak
+SA,iteration,Cl,0.0002520394441999,last 100 peak to peak
+SA,iteration,Cm,4.057457641000028e-05,last 100 peak to peak
+SAr,iteration,Cd,6.817990919999808e-06,last 100 peak to peak
+SAr,iteration,Cl,5.071557249997083e-05,last 100 peak to peak
+SAr,iteration,Cm,9.572483753000124e-06,last 100 peak to peak
+bc,iteration,Cd,2.080830015000097e-05,last 100 peak to peak
+bc,iteration,Cl,0.0002184408972999,last 100 peak to peak
+bc,iteration,Cm,2.1232312956000025e-05,last 100 peak to peak
+coarse,iteration,Cd,6.137516759999184e-06,last 100 peak to peak
+coarse,iteration,Cl,5.000392849996427e-05,last 100 peak to peak
+coarse,iteration,Cm,9.08723489900006e-06,last 100 peak to peak
+extra,iteration,Cd,2.188303059999161e-06,last 100 peak to peak
+extra,iteration,Cl,1.9231840200029104e-05,last 100 peak to peak
+extra,iteration,Cm,3.079176972000004e-06,last 100 peak to peak
+fine,iteration,Cd,7.841161860000848e-06,last 100 peak to peak
+fine,iteration,Cl,1.9588194300035333e-05,last 100 peak to peak
+fine,iteration,Cm,5.619674290002416e-07,last 100 peak to peak
+scheme,iteration,Cd,4.565482469999493e-06,last 100 peak to peak
+scheme,iteration,Cl,3.488809070001375e-05,last 100 peak to peak
+scheme,iteration,Cm,7.379825268999905e-06,last 100 peak to peak
+wall,iteration,Cd,6.076498994001325e-06,last 100 peak to peak
+wall,iteration,Cl,1.7050340999968938e-05,last 100 peak to peak
+wall,iteration,Cm,4.395048877999658e-06,last 100 peak to peak
+wide,iteration,Cd,7.016630530000054e-06,last 100 peak to peak
+wide,iteration,Cl,4.836083539999647e-05,last 100 peak to peak
+wide,iteration,Cm,9.383766952000132e-06,last 100 peak to peak
+B0,experimental condition,Cd,2.738095238095234e-05,"range across grit choices, not measurement uncertainty"
+B0,experimental condition,Cl,0.004971428571428571,"range across grit choices, not measurement uncertainty"
+B10,experimental condition,Cd,0.0004154634838845362,"range across grit choices, not measurement uncertainty"
+B10,experimental condition,Cl,0.008624980959634376,"range across grit choices, not measurement uncertainty"
+B15,experimental condition,Cd,0.0008634278350515452,"range across grit choices, not measurement uncertainty"
+B15,experimental condition,Cl,0.01446494845360835,"range across grit choices, not measurement uncertainty"
+D0,experimental condition,Cd,2.738095238095234e-05,"range across grit choices, not measurement uncertainty"
+D0,experimental condition,Cl,0.004971428571428571,"range across grit choices, not measurement uncertainty"
+D10,experimental condition,Cd,0.0004154634838845362,"range across grit choices, not measurement uncertainty"
+D10,experimental condition,Cl,0.008624980959634376,"range across grit choices, not measurement uncertainty"
+D15,experimental condition,Cd,0.0008634278350515452,"range across grit choices, not measurement uncertainty"
+D15,experimental condition,Cl,0.01446494845360835,"range across grit choices, not measurement uncertainty"
+K10,experimental condition,Cd,0.0004154634838845362,"range across grit choices, not measurement uncertainty"
+K10,experimental condition,Cl,0.008624980959634376,"range across grit choices, not measurement uncertainty"
+fine,discretization,Cl,0.0007775891233000043,signed difference from A4; gates True
+fine,discretization,Cd,4.617236576999993e-05,signed difference from A4; gates True
+fine,discretization,Cm,-0.000174938196312,signed difference from A4; gates True
+fine,discretization,Cdp,-6.785228141569996e-05,signed difference from A4; gates True
+fine,discretization,Cdv,0.00011402464720920019,signed difference from A4; gates True
+wide,domain,Cl,0.0013642692415000157,signed difference from A4; gates True
+wide,domain,Cd,-0.00014061500043999892,signed difference from A4; gates True
+wide,domain,Cm,6.982398344800023e-05,signed difference from A4; gates True
+wide,domain,Cdp,-0.00012806247214670018,signed difference from A4; gates True
+wide,domain,Cdv,-1.2552528254000314e-05,signed difference from A4; gates True
+SAr,model,Cl,0.0044985821735999965,signed difference from A4; gates True
+SAr,model,Cd,0.0008674669381799997,signed difference from A4; gates True
+SAr,model,Cm,-0.001156506699246,signed difference from A4; gates True
+SAr,model,Cdp,0.0001043081198879997,signed difference from A4; gates True
+SAr,model,Cdv,0.0007631588183111991,signed difference from A4; gates True
+scheme,convection,Cl,-0.024570629817599998,signed difference from A4; gates True
+scheme,convection,Cd,0.011021572825570002,signed difference from A4; gates True
+scheme,convection,Cm,-0.0006109821239029998,signed difference from A4; gates True
+scheme,convection,Cdp,0.011391111830915299,signed difference from A4; gates True
+scheme,convection,Cdv,-0.00036953900532419974,signed difference from A4; gates True
+wall,wall spacing,Cl,0.0002667914296000107,signed difference from A4; gates True
+wall,wall spacing,Cd,-0.0002156860806370002,signed difference from A4; gates True
+wall,wall spacing,Cm,-5.767691117999907e-06,signed difference from A4; gates True
+wall,wall spacing,Cdp,-0.00011284900318139996,signed difference from A4; gates True
+wall,wall spacing,Cdv,-0.00010283707745219976,signed difference from A4; gates True
+bc,far velocity,Cl,0.0,signed difference from A4; gates True
+bc,far velocity,Cd,0.0,signed difference from A4; gates True
+bc,far velocity,Cm,0.0,signed difference from A4; gates True
+bc,far velocity,Cdp,0.0,signed difference from A4; gates True
+bc,far velocity,Cdv,0.0,signed difference from A4; gates True
+K10,k wall treatment,Cl,-0.0005559428529999799,signed difference from B10; gates True
+K10,k wall treatment,Cd,1.7283612790000916e-05,signed difference from B10; gates True
+K10,k wall treatment,Cm,7.657095855399983e-05,signed difference from B10; gates True
+K10,k wall treatment,Cdp,1.832769015659968e-05,signed difference from B10; gates True
+K10,k wall treatment,Cdv,-1.0440774219000123e-06,signed difference from B10; gates True
+D10,domain,Cl,0.0032486722780000754,signed difference from B10; gates True
+D10,domain,Cd,-0.0006944101466299993,signed difference from B10; gates True
+D10,domain,Cm,0.00014988145188399998,signed difference from B10; gates True
+D10,domain,Cdp,-0.0006844033677957002,signed difference from B10; gates True
+D10,domain,Cdv,-1.0006778913099722e-05,signed difference from B10; gates True
+D0,domain,Cl,-1.6362468619731e-06,signed difference from B0; gates True
+D0,domain,Cd,7.708013914000528e-06,signed difference from B0; gates True
+D0,domain,Cm,2.9172139797129e-07,signed difference from B0; gates True
+D0,domain,Cdp,1.1803672557899898e-05,signed difference from B0; gates True
+D0,domain,Cdv,-4.095658623699816e-06,signed difference from B0; gates True
+D15,domain,Cl,-0.0005768334879998616,signed difference from B15; gates True
+D15,domain,Cd,-0.001359746215689999,signed difference from B15; gates True
+D15,domain,Cm,0.000677603006469997,signed difference from B15; gates True
+D15,domain,Cdp,-0.0013352293012796022,signed difference from B15; gates True
+D15,domain,Cdv,-2.451691436099971e-05,signed difference from B15; gates True
+A,input,rho,1.0,"d ln Re / d ln input, no assumed distribution"
+A,input,U,1.0,"d ln Re / d ln input, no assumed distribution"
+A,input,mu,-1.0,"d ln Re / d ln input, no assumed distribution"

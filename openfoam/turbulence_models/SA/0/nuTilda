@@ -1,0 +1,10 @@
+FoamFile
+{ version 2.0; format ascii; class volScalarField; object nuTilda; }
+dimensions [0 2 -1 0 0 0 0];
+internalField uniform 4.382204081632653e-05;
+boundaryField {
+ foil { type fixedValue; value uniform 0; }
+ far { type inletOutlet; inletValue uniform 4.382204081632653e-05; value uniform 4.382204081632653e-05; }
+ exit { type zeroGradient; value uniform 4.382204081632653e-05; }
+ planes {type empty;}
+}

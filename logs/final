@@ -1,0 +1,24 @@
+cases/A0 True 0.009250983607391
+cases/A10 True 0.01604126536868
+cases/A15 True 0.03124213458556
+cases/A4 True 0.01019834824147
+cases/B0 True 0.007584676143413
+cases/B10 True 0.01314899587108
+cases/B15 True 0.02384772485691
+cases/D0 True 0.007592384157327
+cases/D10 True 0.01245458572445
+cases/D15 True 0.02248797864122
+cases/K10 True 0.01316627948387
+cases/SA False 0.01384276281921
+cases/SAr True 0.01106581517965
+cases/T10 False 0.04015663192989
+cases/T5 False 0.04008660389611
+cases/bc True 0.01019834824147
+cases/coarse True 0.0101526279295
+cases/extra True 0.01036349098453
+cases/fine True 0.01024452060724
+cases/scheme True 0.02121992106704
+cases/wall True 0.009982662160833
+cases/wide True 0.01005773324103
+22 native study cases, hashes and surface ordering checked. 23 XML state references. 23 embedded figures.
+Convergence exceptions ['SA']

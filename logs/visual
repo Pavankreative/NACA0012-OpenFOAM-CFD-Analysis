@@ -1,0 +1,27 @@
+Matplotlib is building the font cache; this may take a moment.
+A4
+B15
+fine
+hwloc/linux: failed to find sysfs cpu topology directory, aborting linux discovery.
+domain reloaded
+near_wall reloaded
+boundary_layer reloaded
+wall_yPlus reloaded
+wall_Cp reloaded
+wall_Cf reloaded
+vectors 43152
+vectors reloaded
+streamlines 7732
+streamlines reloaded
+Pa reloaded
+Cp reloaded
+speed reloaded
+vorticity reloaded
+k reloaded
+nut reloaded
+omega reloaded
+nutRatio reloaded
+streamwise reloaded
+normal reloaded
+hwloc/linux: failed to find sysfs cpu topology directory, aborting linux discovery.
+separation_candidate reloaded
