@@ -1,32 +1,120 @@
 # NACA 0012 Airfoil — Computational Fluid Dynamics Analysis Using OpenFOAM
 
-**Research status: Class B — Research-grade numerical investigation with documented limitations.**
+01　/　**Pavan Kumar Karsinapu**　 /　 Independent computational aerodynamics research　 /　 **Class B**
 
-An independent engineering study led by [Pavan Kumar Karsinapu](https://github.com/Pavankreative). The central question is why a simulation can reproduce the lift of a symmetric airfoil reasonably well while overpredicting drag at high incidence. OpenFOAM supplies the flow solutions. Python builds the grids, checks convergence, reconstructs forces and compares the results with experiments. ParaView states preserve the field views.
+[![Illustrative rotation of the project's sharp trailing-edge section with a spanwise pressure treatment](assets/animations/naca0012_hero_3d.gif)](assets/animations/naca0012_hero_3d.mp4)
 
-At 10° and Re = 6 million, the signed drag discrepancy fell from **+14.35% to +4.57%** across the configurations studied. At 15° it remained **+22.80%**. The numerical change was concentrated in the pressure force. Its physical cause remains open.
+*Illustrative 3D extrusion of the study profile. The calculated flow is two-dimensional.*
 
-[Full report](reports/NACA0012_Phase_II.html) · [Case register](openfoam/README.md) · [Force table](results/forces.csv) · [Reproduction guide](docs/reproduction_guide.md) · [Limitations](docs/limitations.md)
+[4K film](assets/animations/naca0012_hero_3d.mp4)　·　[WebM](assets/animations/naca0012_hero_3d.webm)　·　[8K still](assets/animations/naca0012_hero_3d_8k_master.png)
 
-![Comparison of reference, original, revised and expanded-domain lift and drag](assets/figures/experimental_validation.png)
+[Methodology](docs/methodology.md)　 /　 [Results](results/forces.csv)　 /　 [Python](python/README.md)　 /　 [Cases](openfoam/README.md)　 /　 [Full report](reports/NACA0012_Phase_II.html)
 
-*The lines connect the three computed incidences. The markers show the Ladson 80-grit series. Interpolation is restricted to the experimental range.*
+## 02　The drag question
 
-## Objectives and geometry
+At 15° incidence, two calculations gave almost identical lift coefficients, **1.48497** and **1.48439**. Their drag coefficients differed by **0.00136**. Which part of the force changed, and can the difference be traced to the grid?
 
-The study measures lift, drag and quarter-chord moment, checks iterative convergence and spatial refinement, compares SST with Spalart–Allmaras, and examines how domain size and wake resolution influence drag. Two startup tests explore the time-step response at 16°.
+This independent investigation uses OpenFOAM to solve flow around a symmetric section. Python generates the mesh, reconstructs surface forces and checks the computed loads against tunnel measurements. ParaView preserves the field views. The comparison identifies a pressure-force change and leaves its physical cause open.
 
-| Airfoil section | Nominal and expanded grids |
+## 03　Research snapshot
+
+| Parameter | Study conditions |
 |---|---|
-| ![Sharp trailing edge geometry](assets/figures/airfoil_geometry.png) | ![B10 and D10 outer boundaries with sampled B10 grid](assets/figures/computational_domain.png) |
+| Section | NACA 0012 · sharp trailing edge · 1 m chord |
+| Engineering cases | Re ≈ 2.054 million · 30 m/s |
+| Experimental comparison | Re = 6 million · 51 m/s |
+| Steady closures | k–ω SST and Spalart–Allmaras |
+| Solvers | OpenFOAM v1912 · simpleFoam and pimpleFoam |
+| Analysis and inspection | Python 3.12.16 · ParaView 5.13.2 |
 
-The TMR sharp trailing-edge definition is symmetric about the chord. Each cell spans the 0.01 m extrusion once. Empty front and back patches impose a two-dimensional flow. The chord is 1 m and the reference area is 0.01 m². The quarter-chord moment uses the negative spanwise axis for nose-up pitch.
+## 04　From geometry to computed flow
 
-![Leading and trailing edge grids at four resolutions](assets/figures/computational_mesh.png)
+The opening film rotates a display extrusion of the actual section. It uses the A4 pressure coefficient for a surface tint and offsets copies of integrated planar streamlines across the display span. The simulated span is 0.01 m. The sharp-edge geometry reaches 11.897% thickness, consistent with the project's nominal 12% profile.
 
-*The four 4° grids cluster points around the nose, wall and trailing edge. The finest mesh has 43,008 cells. Grid independence remains unresolved.*
+### Steady CFD fields
 
-## Computational setup
+[![A4 steady velocity vectors integrated into streamline paths at four degrees](assets/animations/streamlines.gif)](assets/showcase/streamlines.png)
+
+*A4 · 4° · Re 2.054 million. Highlights show direction along steady streamlines. Their speed has no physical time scale.*
+
+| Velocity magnitude · m/s | Gauge pressure · Pa |
+|:---:|:---:|
+| [![A4 velocity magnitude with cell values shown on a fixed scale](assets/animations/velocity.gif)](assets/showcase/velocity.png) | [![A4 static pressure relative to exit gauge pressure](assets/animations/pressure.gif)](assets/showcase/pressure.png) |
+
+*Both views use the same A4 cells and section coordinates. The moving edge reveals a fixed solution. Select either panel for the full 4K field.*
+
+[![B15 wind-axis velocity in the downstream wake at 15 degrees](assets/animations/wake.gif)](assets/showcase/wake.png)
+
+*B15 · 15° · Re 6 million. The velocity deficit follows the inclined wake downstream. This view uses the nominal domain.*
+
+[Surface pressure reveal](assets/animations/cp_B15.gif) · [All scientific plates](assets/showcase/) · [Data and rendering methods](assets/README.md)
+
+## 05　Computational domain and mesh
+
+[![Nominal and expanded domain boundaries, alongside the B10 near-field grid](assets/showcase/domain.png)](docs/mesh_strategy.md)
+
+The outer scale increased from 20 to 40 chords. Surface and radial subdivisions stayed at 144 and 126. The wake count increased from 72 to 80, changing the stretching as well. The comparison cannot isolate a farfield effect.
+
+![A4 leading-edge and trailing-edge grid lines at equal scales](assets/showcase/detail.png)
+
+*A4 · 24,192 cells. The close-ups show every grid line. The [four-grid sequence](assets/figures/computational_mesh.png) compares 8,232 through 43,008 cells at 4°.*
+
+## 06　Aerodynamic response
+
+![Lift, drag and quarter-chord moment on four steady SST calculations](assets/showcase/response.png)
+
+At 4° the revised grid gave lift, drag and moment coefficients of 0.42487, 0.010198 and 0.003936. The relaxed Spalart–Allmaras run gave 0.011066 drag. The comparison also changes wall treatment. The original SA run failed the steady acceptance checks.
+
+[Closure comparison](assets/showcase/closures.png) · [Surface profiles](results/A4/surface.csv) · [Force histories](results/A4/history.csv)
+
+[![Common-scale upper and lower pressure coefficient curves at zero, ten and fifteen degrees](assets/animations/angle_of_attack_comparison.gif)](assets/showcase/cp_B15.png)
+
+*Separate B-series solutions on a common inverted pressure axis. The display switches directly between computed surface samples from [0°](assets/showcase/cp_B0.png), [10°](assets/showcase/cp_B10.png) and [15°](assets/showcase/cp_B15.png).*
+
+## 07　Experimental comparison
+
+![Ladson drag targets and signed errors for the three configurations](assets/showcase/experiment.png)
+
+Signed error is 100 times the difference between CFD and interpolated experimental drag, divided by experimental drag.
+
+| AoA | Original error | Revised mesh | Expanded domain |
+|---:|---:|---:|---:|
+| 0° | −6.46% | −6.27% | −6.17% |
+| 10° | +14.35% | +10.40% | +4.57% |
+| 15° | +38.04% | +30.23% | +22.80% |
+
+The absolute discrepancy fell by about **68% at 10°** and **40% at 15°** from the original to the expanded case. At 15°, pressure contributed approximately 98.2% of the computed drag change from B15 to D15. Viscous drag supplied the balance. Outer distance, wake count and stretching changed together, so the result cannot isolate a farfield effect.
+
+C. L. Ladson’s [NASA TM 4074 (1988)](https://ntrs.nasa.gov/citations/19880019495) used 80-grit transition strips on both surfaces at x/c = 0.05 for the selected series. Smooth fully turbulent CFD omits the upstream laminar run and grit roughness. This mismatch limits the comparison.
+
+[Experimental data](data/experimental/original/CLCD_Ladson_expdata.dat) · [Matched errors](results/experimental_comparison.csv) · [Validation method](docs/experimental_validation.md) · [Results and discussion](docs/results_and_discussion.md)
+
+![Computed pressure and viscous drag contributions for B15 and D15](assets/showcase/decomposition.png)
+
+*One drag count equals 0.0001 in drag coefficient. The pressure and viscous components come from the numerical solution. The tunnel reference supplies total drag.*
+
+## 08　Numerical verification
+
+| Evidence | Interpretation |
+|---|---|
+| 1,634 original manifest entries verified | File integrity |
+| Maximum reconstructed coefficient discrepancy 6.45 × 10⁻¹³ | Independent force accounting |
+| 13/13 Python tests passed | Tested implementation behaviour |
+| 19/20 steady cases accepted | Complete histories and final 100 iterations met the specified numerical thresholds |
+| Four grids and two closures investigated | Discretization and model sensitivity |
+| Two transient startup calculations | Step sizes of 10 and 5 μs at 16° |
+| Six same-host clean-environment repetitions | Matching histories under the tested conditions |
+| 23 ParaView states reloaded | Programmatic pipeline and data checks |
+
+Acceptance requires maximum initial residual below 10⁻⁴, absolute global continuity error below 10⁻⁷, endpoint net flux ratio below 10⁻⁶ and final-window peak-to-peak lift, drag and moment below 0.001, 0.0001 and 0.0003 respectively.
+
+![Steady A4 residuals and four-grid drag sequence](assets/showcase/verification.png)
+
+*Residuals decrease while the last two drag increments fail to shrink. Iterative convergence alone cannot establish spatial convergence or experimental validity.*
+
+[Acceptance tests](docs/numerical_verification.md) · [Repetition records](results/reproduction.csv) · [Grid assessment](reports/mesh_convergence_report.md)
+
+## 09　Numerical method
 
 | Operating condition | Engineering study | Tunnel comparison |
 |---|---:|---:|
@@ -39,7 +127,7 @@ The calculations assume incompressible, Newtonian flow with a fully turbulent cl
 
 The nominal velocity field uses no slip on the foil, inletOutlet at the far patch, zero normal gradient at the exit and a fixed zero exit pressure. Steady simpleFoam uses consistent SIMPLE, bounded linear upwind momentum convection and upwind turbulence transport. The pimpleFoam starts use backward time differencing. See [boundary conditions and solver settings](docs/computational_setup.md) for exceptions.
 
-## Method and reference quantities
+### Reference quantities
 
 $$
 Re=\frac{\rho U_\infty c}{\mu}=\frac{U_\infty c}{\nu},\qquad q_\infty=\frac{1}{2}\rho U_\infty^2
@@ -59,7 +147,8 @@ Here S is chord times modelled span. Lift acts normal to the incoming flow and d
 
 [Methodology](docs/methodology.md) · [Mesh strategy](docs/mesh_strategy.md) · [Numerical checks](docs/numerical_verification.md)
 
-## Simulation matrix
+<details>
+<summary>Inspect the simulation matrix and controls</summary>
 
 | IDs | Incidence | Purpose |
 |---|---|---|
@@ -74,66 +163,31 @@ Here S is chord times modelled span. Lift acts normal to the incoming flow and d
 
 The short pilot is a unit-test fixture outside the 22 study cases. The original signed-angle series is retained in [Phase I coefficients](data/phase1/results/coefficients.csv).
 
-## Flow fields and forces
+</details>
 
-| Speed at 15° | Pressure at 15° |
-|---|---|
-| ![B15 speed](assets/figures/velocity_magnitude.png) | ![B15 gauge pressure](assets/figures/pressure_distribution.png) |
-| **Wake profiles** | **Engineering coefficients** |
-| ![Normalized downstream profiles](assets/figures/wake_visualization.png) | ![Lift, drag, moment, efficiency and force components](assets/figures/aerodynamic_coefficients.png) |
+## 10　Limits on interpretation
 
-*The B15 fields are from the nominal domain. The lower row compares downstream profiles and the original engineering sweep with four revised calculations. The images are Python plots of the solver data. [ParaView states](paraview/README.md) are available separately.*
+- **Spatial accuracy** — Mesh independence remains open. The refinement sequence does not support a reliable GCI. Near-wall resolution needs further investigation.
+- **High incidence** — D15 overpredicts drag by 22.8%. The outer domain and wake mesh changed together. Smooth walls omit the tunnel transition strips.
+- **Unsteady flow** — Each 16° startup covers only 0.12 chord transits. The records cannot establish stationary averages, spectra or stall.
+- **Reproduction** — The same-host checks do not establish cross-platform repeatability. ParaView pipelines were checked programmatically. GUI inspection remains outstanding.
 
-At 4°, A4 gave lift 0.42487, drag 0.010198 and moment 0.003936 in coefficient form. SAr gave drag 0.011066. The first SA calculation failed the acceptance checks. Its endpoint remains available for diagnosis.
+[Limitations register](docs/limitations.md) · [Uncertainty analysis](results/uncertainty_analysis.csv)
 
-## Experimental comparison
-
-Signed error is 100 times the difference between CFD and interpolated experimental drag, divided by experimental drag.
-
-| AoA | Original error | Revised mesh | Expanded domain |
-|---:|---:|---:|---:|
-| 0° | −6.46% | −6.27% | −6.17% |
-| 10° | +14.35% | +10.40% | +4.57% |
-| 15° | +38.04% | +30.23% | +22.80% |
-
-The absolute discrepancy fell by about **68% at 10°** and **40% at 15°** from the original to the expanded case. At 15°, pressure contributed approximately 98.2% of the computed drag change from B15 to D15. Viscous drag supplied the balance. Outer distance, wake count and stretching changed together, so the result cannot isolate a farfield effect.
-
-C. L. Ladson’s [NASA TM 4074 (1988)](https://ntrs.nasa.gov/citations/19880019495) used 80-grit transition strips on both surfaces at x/c = 0.05 for the selected series. Smooth fully turbulent CFD omits the upstream laminar run and grit roughness. This mismatch limits the comparison.
-
-[Experimental data](data/experimental/original/CLCD_Ladson_expdata.dat) · [Matched errors](results/experimental_comparison.csv) · [Validation method](docs/experimental_validation.md) · [Results and discussion](docs/results_and_discussion.md)
-
-## Verification and limitations
-
-| Evidence | Interpretation |
-|---|---|
-| 1,634 original manifest entries verified | File integrity |
-| Maximum reconstructed coefficient discrepancy 6.45 × 10⁻¹³ | Independent force accounting |
-| 13/13 Python tests passed | Tested implementation behaviour |
-| 19/20 steady cases accepted | Complete histories and final 100 iterations met the specified numerical thresholds |
-| Four grids and two closures investigated | Discretization and model sensitivity |
-| Six same-host clean-environment repetitions | Matching histories under the tested conditions |
-| 23 ParaView states reloaded | Programmatic pipeline and data checks |
-
-Acceptance requires maximum initial residual below 10⁻⁴, absolute global continuity error below 10⁻⁷, endpoint net flux ratio below 10⁻⁶ and final-window peak-to-peak lift, drag and moment below 0.001, 0.0001 and 0.0003 respectively.
-
-**Limits on use.** Mesh independence has not been demonstrated. No reliable GCI is reported. Near-wall resolution requires further study. Drag remains 22.8% high at 15°, and the trip mismatch and coupled grid changes remain unresolved. Both transient records span only 0.12 chord transits. They cannot establish stationary means, spectra or stall. Cross-platform reproduction and ParaView GUI inspection remain outstanding.
-
-The evidence supports technical review, engineering portfolios, CFD methodology discussions, collaboration and further numerical investigation. Predictive validation remains open.
-
-## Repository guide
+## 11　Repository architecture
 
 | Directory | Contents |
 |---|---|
 | [geometry](geometry/) · [openfoam](openfoam/) | Coordinates, meshing inputs, case dictionaries and startup fields |
 | [python](python/) · [tests](tests/) | Engineering modules and native pilot fixture |
 | [data](data/) · [results](results/) | Reference inputs, legacy comparison points, histories and processed tables |
-| [assets/figures](assets/figures/) · [paraview](paraview/) | Plots, saved states and compressed VTK data |
+| [Visual gallery](assets/README.md) · [paraview](paraview/) | Plots, saved states and compressed VTK data |
 | [logs](logs/) · [audit](audit/) · [release_audit](release_audit/) | Run records, inventory, provenance and acceptance |
 | [reports](reports/) · [docs](docs/) | Original report and research guides |
 
 See the [directory tree and storage policy](docs/file_structure.md) for the distinction between this checkout and the original archives.
 
-## Installation and reproduction
+## 12　Reproduce the study
 
 The analysis environment used Python 3.12.16, NumPy 2.3.5, SciPy 1.17.0, pandas 2.2.3 and Matplotlib 3.10.8. OpenFOAM v1912 is required for solving. ParaView 5.13.2 is optional for state inspection. No solver is needed to inspect the HTML, run the pilot tests or regenerate the comparison plots.
 
@@ -151,7 +205,13 @@ python study.py plots
 
 The plots appear under `work/reports`. For a fresh solver run, choose a case from the [case register](openfoam/README.md) and follow the [tested A4 workflow](docs/reproduction_guide.md). The full archival campaign requires additional Phase I inputs. The [technical report](reports/NACA0012_Phase_II.html) is self-contained. Download the raw HTML and open it locally.
 
-## Next investigations
+The [visualization workflow](assets/README.md) uses additional tools for rendering only. The original [scientific figures](assets/figures/) and technical report remain unchanged.
+
+## 13　Research status and next steps
+
+**Class B — Research-grade numerical investigation with documented limitations.**
+
+The results support methodology review and further investigation. The remaining drag bias and unresolved grid sensitivity limit predictive use.
 
 1. Refine the near-wall and trailing-edge regions at matched validation conditions.
 2. Vary farfield distance and wake resolution independently.
@@ -160,7 +220,7 @@ The plots appear under `work/reports`. For a fresh solver run, choose a case fro
 5. Seek independent validation and cross-platform repetition.
 6. Inspect the saved views interactively in ParaView.
 
-## Author, citation and rights
+## 14　Author and citation
 
 Pavan Kumar Karsinapu · Independent researcher · [Pavankreative](https://github.com/Pavankreative)
 
